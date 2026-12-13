@@ -1,0 +1,124 @@
+
+.lazzora-navbar {
+  background-color: #005c2226;
+  padding: 5px 0;
+  min-height: 65px;
+  border-bottom: 1px solid #deded9;
+}
+
+.lazzora-navbar .container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo {
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-logo img {
+  width: 90px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Navigation Links */
+
+.navbar-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.navbar-links .nav-link {
+  color: #285d40;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 0;
+  transition: 0.3s;
+}
+
+.navbar-links .nav-link:hover {
+  color: #B32E23;
+}
+
+/* Login & Register */
+
+.navbar-buttons {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-buttons .btn {
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 17px;
+  transition: 0.3s;
+}
+
+.login-btn {
+  background-color: transparent !important;
+  border: 1px solid #b52e23 !important;
+  color: #b52e23 !important;
+}
+
+.login-btn:hover {
+  background-color: #b52e23 !important;
+  color: white !important;
+}
+
+.register-btn {
+  background-color: #b52e23 !important;
+  border: 1px solid #b52e23 !important;
+  color: white !important;
+}
+
+.register-btn:hover {
+  background-color: #92251d !important;
+  border-color: #92251d !important;
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+  .lazzora-navbar .container {
+    flex-wrap: wrap;
+  }
+
+  .lazzora-navbar .navbar-collapse {
+    flex-basis: 100%;
+    padding: 15px 0;
+  }
+
+  .navbar-links {
+    position: static;
+    transform: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+  }
+
+  .navbar-buttons {
+    justify-content: center;
+    margin: 12px auto 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar-logo img {
+    width: 78px;
+  }
+
+  .navbar-buttons .btn {
+    padding: 6px 14px;
+  }
+}
