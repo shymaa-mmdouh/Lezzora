@@ -1,0 +1,124 @@
+.ft {
+  --ft-bg: transparent;
+  --ft-text: #1d2b24;
+  --ft-red: #b32d22;
+  --ft-line: #e8e4d8;
+
+  background: var(--ft-bg);
+  color: var(--ft-text);
+  padding: 2rem 1rem 1.5rem;
+}
+
+.ft-inner {
+  max-width: 1100px;
+}
+
+/* ---------- Top row ---------- */
+.ft-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--ft-line);
+}
+
+.ft-logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 2rem;
+  line-height: 1;
+  color: #5a2e1f;
+  text-decoration: none;
+}
+.ft-logo-img {
+  height: 56px;
+  width: auto;
+}
+
+.ft-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+.ft-nav a {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #005C22;
+  text-decoration: none;
+}
+.ft-nav a:hover,
+.ft-nav a:focus-visible {
+  color: var(--ft-red);
+}
+
+/* ---------- Bottom row ---------- */
+.ft-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  padding-top: 1.25rem;
+}
+
+.ft-social {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+.ft-social ul {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ft-social a {
+  display: grid;
+  place-items: center;
+  color: var(--ft-red);
+  transition: transform 0.15s ease;
+}
+.ft-social a:hover,
+.ft-social a:focus-visible {
+  transform: translateY(-2px);
+}
+.ft-social svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ft-copy {
+  margin: 0;
+  font-size: 0.72rem;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 767.98px) {
+  .ft-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ft-nav {
+    gap: 1.25rem;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 479.98px) {
+  .ft {
+    padding: 1.5rem 1rem 1.25rem;
+  }
+  .ft-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ft-social svg {
+    width: 22px;
+    height: 22px;
+  }
+}

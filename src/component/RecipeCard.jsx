@@ -1,10 +1,31 @@
 
 import { Card, Button } from "react-bootstrap";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FaHeart, FaRegHeart, FaClock, FaArrowRight } from "react-icons/fa";
 import "../styles/RecipeCard.css";
+import toast from "react-hot-toast";
+import { useState } from "react";
+import { MdFavorite } from "react-icons/md";
+import { useDispatch, useSelector } from "react-redux";
+import { addToFavorite } from "../store/slices/favoriteSlice";
 
 export default function RecipeCard({ recipe }) {
+  const navigate = useNavigate()
+  const dispatch =useDispatch()
+  const {recipes} = useSelector((store) => store.favoriteSlice);
+
+const isFavorite = recipes.some(
+  (item) => item.id === recipe.id
+);
+
+
+  function handelAdd(){
+
+ if (!isFavorite) {
+    dispatch(addToFavorite(recipe));
+    toast.success("Your Recipe Added Successfully");
+  }}
+
   return (
     <Card className="recipe-card">
       <div className="recipe-image-wrapper">
@@ -14,8 +35,12 @@ export default function RecipeCard({ recipe }) {
           className="recipe-image"
         />
 
-        <button className="favorite-btn" aria-label="Add to favorites">
-          <FaRegHeart />
+        <button
+          className={`favorite-btn ${isFavorite ? "added" : ""}`}
+          aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+          onClick={handelAdd}
+        >
+          {isFavorite ? <MdFavorite /> : <FaRegHeart />}
         </button>
       </div>
 
@@ -45,9 +70,9 @@ export default function RecipeCard({ recipe }) {
         </div>
 
         <Button
-          as={Link}
-          to={`/recipe-details/${recipe.id}`}
+         
           className="view-recipe-btn"
+          onClick={()=>navigate(`/recipes-dets/${recipe.id}`)}
         >
           View Recipe
           <FaArrowRight />

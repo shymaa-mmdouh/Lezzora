@@ -1,0 +1,237 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+
+.reg {
+  --red: #b83227;
+  --green: #0b5b27;
+  --pink: #f0707a;
+  --bg: #fdf8f6;
+  --border: #7a7a7a;
+  --muted: #666;
+
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: transparent;
+  font-family: "Poppins", system-ui, sans-serif;
+}
+.reg *,
+.reg *::before,
+.reg *::after {
+  box-sizing: border-box;
+}
+
+.reg__card {
+  width: min(1100px, 100%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px dashed #3b9be0;
+}
+
+/* Image */
+.reg__image {
+  min-height: 100%;
+}
+.reg__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Form side */
+.reg__form-side {
+  min-width: 0;
+  padding: 28px 12px 28px 12px;
+  padding-inline: clamp(20px, 3vw, 32px);
+}
+.reg__title {
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--red);
+  margin: 10px 0 12px;
+}
+.reg__sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.reg__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.reg__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Floating-label field */
+.reg__field {
+  position: relative;
+  min-width: 0;
+}
+.reg__field:has(.reg__eye) input {
+  padding-right: 40px;
+}
+.reg__field label {
+  position: absolute;
+  top: -8px;
+  left: 10px;
+  padding: 0 4px;
+  background: var(--bg);
+  font-size: 0.65rem;
+  color: #222;
+  z-index: 1;
+}
+.reg__field input {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  font: 400 0.8rem "Poppins", sans-serif;
+  color: #111;
+}
+.reg__field input::placeholder {
+  color: #111;
+  opacity: 1;
+}
+.reg__field input:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 0;
+  border-color: var(--green);
+}
+.reg__eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #333;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+}
+
+/* Terms */
+.reg__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+}
+.reg__check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--green);
+}
+.reg__check a,
+.reg__login a {
+  color: var(--pink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Submit */
+.reg__submit {
+  height: 38px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--green);
+  color: #fff;
+  font: 500 0.75rem "Poppins", sans-serif;
+  cursor: pointer;
+  margin-top: 4px;
+}
+.reg__submit:hover {
+  filter: brightness(1.12);
+}
+.reg__submit:focus-visible,
+.reg__social button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.reg__login {
+  text-align: center;
+  font-size: 0.7rem;
+  color: #333;
+}
+
+/* Divider */
+.reg__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.65rem;
+  color: var(--muted);
+  margin: 4px 0;
+}
+.reg__divider::before,
+.reg__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e2dad6;
+}
+
+/* Social */
+.reg__social {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.reg__social button {
+  height: 38px;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.reg__social button:hover {
+  background: #eef5ef;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .reg {
+    min-height: auto;
+    padding: 20px 16px 32px;
+  }
+  .reg__card {
+    grid-template-columns: 1fr;
+  }
+  .reg__image {
+    height: 220px;
+    min-height: 0;
+  }
+  .reg__form-side {
+    padding: 24px 24px 32px;
+  }
+}
+@media (max-width: 576px) {
+  .reg {
+    padding: 16px 12px 28px;
+  }
+  .reg__card {
+    border-radius: 12px;
+  }
+  .reg__row {
+    grid-template-columns: 1fr;
+  }
+  .reg__image {
+    height: 180px;
+  }
+  .reg__form-side {
+    padding: 20px 16px 26px;
+  }
+}

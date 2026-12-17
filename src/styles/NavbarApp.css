@@ -1,13 +1,17 @@
 
 .lazzora-navbar {
-  background-color: #005c2226;
-  padding: 5px 0;
-  min-height: 65px;
-  border-bottom: 1px solid #deded9;
+  position: relative;
+  z-index: 10;
 }
 
+.lazzora-navbar.home-navbar {
+  background-color: #e5eae4;
+}
+
+.lazzora-navbar.default-navbar {
+  background-color: transparent;
+}
 .lazzora-navbar .container {
-  position: relative;
   display: flex;
   align-items: center;
 }
@@ -37,8 +41,8 @@
 
 .navbar-links .nav-link {
   color: #285d40;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 700;
   padding: 8px 0;
   transition: 0.3s;
 }
@@ -80,6 +84,11 @@
   border: 1px solid #b52e23 !important;
   color: white !important;
 }
+.logout-btn {
+  background-color: #b52e23 !important;
+  border: 1px solid #b52e23 !important;
+  color: white !important;
+}
 
 .register-btn:hover {
   background-color: #92251d !important;
@@ -88,7 +97,7 @@
 
 /* Responsive */
 
-@media (max-width: 991px) {
+@media (max-width: 991.98px) {
   .lazzora-navbar .container {
     flex-wrap: wrap;
   }

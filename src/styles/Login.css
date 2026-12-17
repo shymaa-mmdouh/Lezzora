@@ -1,0 +1,257 @@
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  background: #FFFAFA;
+  border-radius: 10px;
+  margin: 60px auto;
+  border: 2px solid #005C22;
+  font-family: "Inter", "Roboto", sans-serif;
+}
+
+.login-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 24px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 410px;
+}
+
+.login-title {
+  color: #B32E23;
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.login-sub {
+  color: #313131;
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.login-label {
+  font-size: 14px;
+  color: #232323;
+  margin-bottom: 6px;
+}
+
+.login-input {
+  background: #f7f9ff !important;
+  border: 1px solid #d8e0f0 !important;
+  border-radius: 8px !important;
+  height: 52px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Password Input */
+.login-input-wrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.login-input-wrap .login-input {
+  width: 100%;
+  height: 52px;
+  padding-right: 45px;
+  margin-bottom: 0;
+  background: #f7f9ff !important;
+  border: 1px solid #d8e0f0 !important;
+  border-radius: 8px !important;
+  font-size: 14px;
+}
+
+.login-input-wrap .login-input:focus {
+  box-shadow: none !important;
+  border-color: #005C22 !important;
+}
+
+.login-input-wrap .login-input::placeholder {
+  color: #8f9bb5;
+}
+
+.login-icon-right {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #8f9bb5;
+  font-size: 19px;
+  cursor: pointer;
+  padding: 0;
+  z-index: 2;
+}
+
+.login-icon-right:hover {
+  color: #005C22;
+}
+
+
+.login-input::placeholder {
+  color: #8f9bb5;
+}
+
+.login-input:focus {
+  box-shadow: none !important;
+  border-color: #005C22 !important;
+}
+
+.forgot {
+  text-align: right;
+  margin: -6px 0 22px;
+}
+
+.forgot a {
+  color: #B32E23;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.btn-signin {
+  width: 100%;
+  height: 54px;
+  background: #005C22 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 28px 0;
+  color: #313131;
+  font-size: 14px;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #d8dde6;
+}
+
+.btn-social {
+  width: 100%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 8px;
+  color: #313131;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.signup-text {
+  text-align: center;
+  color: #363636;
+  font-size: 15px;
+  margin-top: 36px;
+}
+
+.signup-text a {
+  color: #B32E23;
+  text-decoration: none;
+}
+
+.copyright {
+  position: absolute;
+  bottom: 14px;
+  font-size: 13px;
+  color: #9aa3b8;
+  letter-spacing: 0.5px;
+}
+
+.login-right {
+  flex: 1;
+  padding: 20px 20px 20px 0;
+}
+
+.login-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+@media (max-width: 991.98px) {
+  .login-page {
+    margin: 32px auto;
+    min-height: auto;
+  }
+
+  .login-left {
+    padding: 36px 24px;
+  }
+
+  .login-right {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .login-page {
+    width: calc(100% - 24px);
+    margin: 20px auto 32px;
+  }
+
+  .login-left {
+    padding: 28px 18px;
+  }
+
+  .login-title {
+    font-size: clamp(1.65rem, 6vw, 2.25rem);
+    margin-bottom: 12px;
+  }
+
+  .login-sub {
+    font-size: clamp(0.9rem, 3.2vw, 1.05rem);
+    margin-bottom: 24px;
+  }
+
+  .signup-text {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 400px) {
+  .login-left {
+    padding: 24px 14px;
+  }
+
+  .login-input,
+  .login-input-wrap .login-input {
+    height: 46px;
+  }
+
+  .btn-signin {
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .btn-social {
+    height: 46px;
+    font-size: 13px;
+  }
+}

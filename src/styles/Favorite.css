@@ -1,0 +1,372 @@
+
+.fav-page {
+  --green: #0f5a28;
+  --green-soft: #e3f0e1;
+  --red: #b8322a;
+  --red-soft: #fbeceb;
+  --cream: #fdfaf3;
+  --ink: #2b2b2b;
+  --muted: #6d6d6d;
+  --line: #ece6d9;
+
+  background: transparent;
+  color: var(--ink);
+  padding: clamp(32px, 6vw, 64px) 0;
+  min-height: 100vh;
+}
+
+/* ---------- Header ---------- */
+.fav-header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.fav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fav-title {
+  font-family: "Lora", serif;
+  font-weight: 600;
+  color: var(--green);
+  font-size: clamp(1.9rem, 5vw + 0.5rem, 3rem);
+  line-height: 1.15;
+  margin: 14px 0 8px;
+}
+
+.fav-subtitle {
+  font-size: clamp(0.85rem, 1.4vw + 0.4rem, 1rem);
+  margin-bottom: 6px;
+}
+
+.fav-count {
+  font-size: 0.75rem;
+  color: var(--green);
+}
+
+/* ---------- Toolbar ---------- */
+.fav-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0 20px;
+}
+
+/* ---------- Buttons ---------- */
+/* بنكتب الألوان بـ specificity أعلى + بنغيّر متغيرات Bootstrap نفسها عشان نغلب btn-primary */
+.fav-page .fav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 9px 18px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.fav-page .fav-btn:focus-visible {
+  outline: 3px solid rgba(15, 90, 40, 0.35);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.fav-page .fav-btn.fav-btn--primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--green);
+  --bs-btn-border-color: var(--green);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #0a4620;
+  --bs-btn-hover-border-color: #0a4620;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #0a4620;
+  --bs-btn-active-border-color: #0a4620;
+  background-color: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.fav-page .fav-btn.fav-btn--primary:hover,
+.fav-page .fav-btn.fav-btn--primary:active {
+  background-color: #0a4620;
+  border-color: #0a4620;
+  color: #fff;
+}
+
+.fav-page .fav-btn.fav-btn--danger {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--red);
+  --bs-btn-border-color: var(--red);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #9a2620;
+  --bs-btn-hover-border-color: #9a2620;
+  --bs-btn-active-bg: #9a2620;
+  --bs-btn-active-border-color: #9a2620;
+  background-color: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  border-radius: 6px;
+  padding: 8px 20px;
+}
+.fav-page .fav-btn.fav-btn--danger:hover,
+.fav-page .fav-btn.fav-btn--danger:active {
+  background-color: #9a2620;
+  border-color: #9a2620;
+  color: #fff;
+}
+
+.fav-page .fav-btn.fav-btn--icon {
+  --bs-btn-color: var(--red);
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: #e6b8b4;
+  --bs-btn-hover-color: var(--red);
+  --bs-btn-hover-bg: var(--red-soft);
+  --bs-btn-hover-border-color: var(--red);
+  --bs-btn-active-bg: var(--red-soft);
+  --bs-btn-active-color: var(--red);
+  background-color: #fff;
+  border-color: #e6b8b4;
+  color: var(--red);
+  width: 38px;
+  height: 36px;
+  padding: 0;
+  flex-shrink: 0;
+}
+.fav-page .fav-btn.fav-btn--icon:hover,
+.fav-page .fav-btn.fav-btn--icon:active {
+  background-color: var(--red-soft);
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* ---------- Card ---------- */
+.fav-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 10px rgba(60, 50, 20, 0.05);
+  transition: box-shadow 0.2s;
+}
+.fav-card:hover {
+  box-shadow: 0 8px 22px rgba(60, 50, 20, 0.1);
+}
+
+.fav-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--line);
+}
+.fav-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fav-card__heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+}
+
+.fav-card__body {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.fav-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.65rem;
+}
+.fav-card__category {
+  color: var(--red);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.fav-card__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.fav-card__rating svg {
+  color: var(--red);
+}
+
+.fav-card__name {
+  font-family: "Lora", serif;
+  font-weight: 500;
+  color: var(--green);
+  font-size: 1.3rem;
+  margin: 10px 0 6px;
+  overflow-wrap: break-word;
+}
+
+.fav-card__desc {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fav-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.fav-card__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto; /* يثبّت الأزرار في أسفل الكارت حتى لو الأطوال مختلفة */
+}
+.fav-page .fav-btn.fav-card__view {
+  flex: 1;
+  justify-content: space-between;
+}
+
+/* ---------- Banner ---------- */
+.fav-banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 32px;
+  padding: 20px 24px;
+  background: var(--green-soft);
+  border-radius: 16px;
+}
+.fav-banner__icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+}
+.fav-banner__text {
+  flex: 1;
+}
+.fav-banner__text h4 {
+  font-family: "Lora", serif;
+  font-weight: 500;
+  color: var(--green);
+  font-size: 1.15rem;
+  margin: 0 0 2px;
+}
+.fav-banner__text p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ---------- Empty state ---------- */
+.fav-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 0;
+  padding-bottom: 20px;
+}
+.fav-empty__msg {
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.5vw + 0.7rem, 1.35rem);
+  color: #005C22;
+  margin: 28px 0 18px;
+}
+.fav-page .fav-btn.fav-empty__btn {
+  border-radius: 6px;
+  padding: 10px 28px;
+}
+.fav-empty__img {
+  width: min(100%, 520px);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 32px;
+  box-shadow: 0 8px 24px rgba(60, 50, 20, 0.12);
+}
+
+/* ---------- Decorative leaves ---------- */
+.fav-page {
+  position: relative;
+  overflow: hidden;
+}
+.fav-page::before {
+  content: "";
+  position: absolute;
+  top: 6%;
+  right: -40px;
+  width: clamp(140px, 22vw, 300px);
+  aspect-ratio: 300 / 420;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20300%20420%22%3E%3Cg%20fill%3D%22%236f9a5a%22%20opacity%3D%220.35%22%3E%3Cpath%20d%3D%22M150%20410%20C148%20300%20150%20200%20160%2060%22%20stroke%3D%22%236f9a5a%22%20stroke-width%3D%225%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M155%20300%20C100%20290%2060%20250%2070%20200%20C120%20205%20160%20240%20155%20300Z%22/%3E%3Cpath%20d%3D%22M158%20250%20C215%20240%20255%20200%20245%20150%20C195%20155%20155%20195%20158%20250Z%22/%3E%3Cpath%20d%3D%22M156%20190%20C105%20180%2070%20140%2085%2095%20C130%20100%20165%20140%20156%20190Z%22/%3E%3Cpath%20d%3D%22M160%20140%20C210%20130%20240%2090%20228%2048%20C185%2055%20152%2095%20160%20140Z%22/%3E%3Cpath%20d%3D%22M160%2080%20C130%2070%20115%2040%20130%2015%20C155%2025%20168%2050%20160%2080Z%22/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+.fav-page > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767.98px) {
+  .fav-toolbar {
+    justify-content: center;
+  }
+  .fav-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 18px;
+  }
+  .fav-banner .fav-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .fav-page::before {
+    opacity: 0.5;
+    right: -70px;
+  }
+  .fav-card__name {
+    font-size: 1.2rem;
+  }
+}

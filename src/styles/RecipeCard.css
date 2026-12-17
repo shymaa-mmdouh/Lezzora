@@ -33,7 +33,6 @@
 }
 
 /* Favorite */
-
 .favorite-btn {
   position: absolute;
   top: 10px;
@@ -47,9 +46,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 13px;
+  font-size: 15px;
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: 0.2s ease;
 }
 
 .favorite-btn:hover {
@@ -57,6 +57,15 @@
   color: white;
 }
 
+.favorite-btn.added {
+  background-color: #a9362b;
+  color: white;
+}
+
+.favorite-btn.added:hover {
+  background-color: white;
+  color: #a9362b;
+}
 /* Card Body */
 
 .recipe-card-body {
