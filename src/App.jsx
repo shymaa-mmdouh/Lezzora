@@ -10,8 +10,7 @@ import About from "./Pages/About";
 import "./styles/App.css"
 import FooterApp from "./component/FooterApp";
 import { Toaster } from "react-hot-toast";
-import UpdateRecipe from "./Pages/UpdateRecipe";
-import AddRecipe from "./Pages/AddRecipe";
+
 
 export default function App() {
   return (

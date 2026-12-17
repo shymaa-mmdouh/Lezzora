@@ -7,8 +7,8 @@ import { FaFacebook, FaApple } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import { register } from "../store/slices/authSlice";
 import registerImg from "../assets/registerImg.png"
-import { api } from "../../../../Project/E-commerce/src/api/api";
 import "../styles/Register.css";
+import { api } from "../api/api";
 
 export default function Register() {
   const navigate = useNavigate();

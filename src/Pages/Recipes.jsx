@@ -4,7 +4,6 @@ import toast from "react-hot-toast";
 import { Button, Card, Container, Form, Pagination } from "react-bootstrap";
 import RecipeCard from "../component/RecipeCard";
 import "../styles/Recipes.css"
-import { useNavigate } from "react-router-dom";
 
 
 export default function Recipes() {
