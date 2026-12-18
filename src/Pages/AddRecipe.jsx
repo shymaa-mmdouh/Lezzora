@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { LuImagePlus } from "react-icons/lu";
 import { api } from "../api/api";
 import "../styles/AddRecipe.css";
@@ -119,7 +119,7 @@ export default function AddRecipe() {
     <div className="ar-page">
       <form className="ar-wrap" onSubmit={handleSubmit}>
         <header className="ar-head">
-          <p className="ar-crumb">LEZZORA / ADMIN DASHBOARD / Add Recipe</p>
+          <p className="ar-crumb">LEZZORA / <Link className="link"  to="/dashboard">ADMIN DASHBOARD</Link> / Add Recipe</p>
           <h1 className="ar-title">Add your next favorite recipe.</h1>
           <p className="ar-lead">
             Share something delicious with the Lezzora community. Make it yours.

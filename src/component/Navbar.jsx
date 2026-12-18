@@ -23,6 +23,7 @@ export default function NavbarApp() {
         <Navbar.Toggle aria-controls="lazzora-navbar" />
 
         <Navbar.Collapse id="lazzora-navbar">
+          
           <Nav className="navbar-links">
             <Nav.Link as={Link} to="/">Home</Nav.Link>
             <Nav.Link as={Link} to="/about">About</Nav.Link>

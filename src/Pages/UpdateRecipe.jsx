@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import { api } from "../api/api";
 import "../styles/AddRecipe.css"; // نفس ستايل صفحة الإضافة
@@ -181,7 +181,7 @@ export default function UpdateRecipe() {
     <div className="ar-page">
       <form className="ar-wrap" onSubmit={handleSubmit}>
         <header className="ar-head">
-          <p className="ar-crumb">LEZZORA / ADMIN DASHBOARD / Edit Recipe</p>
+          <p className="ar-crumb">LEZZORA /  <Link className="link"  to="/dashboard">ADMIN DASHBOARD</Link> / Edit Recipe</p>
           <h1 className="ar-title">Good recipes keep getting better.</h1>
           <p className="ar-lead">Looking delicious. Keep it or try a new shot.</p>
         </header>
