@@ -1,0 +1,132 @@
+
+/* الفروقات الخاصة بصفحة Edit Recipe (بتتحمل بعد AddRecipe.css) */
+
+.ar-loading {
+  text-align: center;
+  color: var(--muted);
+  padding: 80px 0;
+}
+
+/* معاينة الصورة الحالية */
+.ar-preview {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  padding: 16px;
+  background: #f0f3ea;
+  border-radius: 16px;
+  border: 1.5px solid transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+.ar-preview.is-dragging {
+  border: 1.5px dashed var(--green);
+  background: var(--soft);
+}
+.ar-preview img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.ar-preview span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.ar-file {
+  margin: 14px 0 16px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* زرار Change photo (أحمر بإطار) */
+.ar-btn-change {
+  background: #fff;
+  color: var(--red);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 22px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.ar-btn-change:hover {
+  background: var(--pink);
+}
+
+/* صف المكوّن مع كلمة Remove بدل ✕ */
+.ar-ing.ar-ing--edit {
+  grid-template-columns: 110px 130px minmax(0, 1fr) auto;
+}
+.ar-ing-remove {
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ar-ing-remove:hover {
+  color: var(--red);
+}
+
+/* الخطوات: Remove رمادي زي الصورة */
+.ar-step-top .ar-remove-text {
+  color: var(--muted);
+  font-weight: 500;
+}
+.ar-step-top .ar-remove-text:hover {
+  color: var(--red);
+}
+
+@media (max-width: 960px) {
+  .ar-preview {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ar-ing.ar-ing--edit {
+    grid-template-columns: 88px 98px minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .ar-preview {
+    min-height: 200px;
+    padding: 10px;
+  }
+  .ar-preview img {
+    max-height: 240px;
+  }
+  .ar-btn-change {
+    width: 100%;
+  }
+
+  /* الكمية والوحدة + Remove في سطر، والمكوّن تحتهم */
+  .ar-ing.ar-ing--edit {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .ar-ing.ar-ing--edit.ar-ing--single {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ar-ing.ar-ing--edit .ar-ing-name {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .ar-ing.ar-ing--edit .ar-ing-remove {
+    grid-column: 3;
+    grid-row: 1;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 400px) {
+  .ar-preview {
+    min-height: 170px;
+  }
+  .ar-ing.ar-ing--edit {
+    column-gap: 8px;
+  }
+}

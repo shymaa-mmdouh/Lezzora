@@ -38,7 +38,10 @@ export default function Login() {
     try {
       const response = await api.post("/user/login", data);
 
-      const userData = response.data;
+       const userData = {
+      ...response.data,
+      role: response.data.username === "emilys" ? "admin" : "user",
+    };
 
       dispatch(login(userData));
 
@@ -46,7 +49,11 @@ export default function Login() {
         `Welcome ${userData.firstName} ${userData.lastName}`
       );
 
+       if (userData.role === "admin") {
+      navigate("/dashboard");
+    } else {
       navigate("/");
+    }
     } catch (error) {
       console.log(error.response?.data || error.message);
 
